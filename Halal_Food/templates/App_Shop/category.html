@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block body_block %}
+<div class="container">
+    <h2 style=
+    "background-color: indigo;
+     color: aliceblue; 
+     border-radius: 20px;
+     text-align: center; 
+     padding: 20px;">All Products</h2><hr>
+    
+    {% for cat in allcategory %}
+    <hr>
+    <h4 onMouseOver="this.style.color='blue'"
+         onMouseOut="this.style.color='yellow'" style="
+         display: inline-block;
+         background-color: chocolate;
+         padding: 20px;
+         border-radius: 20px;
+         ">{{cat.title}}</h4>
+    <hr>
+    <div class="row">
+        {% for product in cat.category.all %}
+        <div class="col-md-6 col-sm-12 col-lg-3">
+            <figure class="card card-product">
+                <div class="img-wrap">
+                    <img src="{{product.mainimage.url}}" alt="" style="width: 100%; height: 300px;">
+                </div>
+                <figcaption class="info-wrap">
+                <h6 class="title"><a
+                    style="
+                    display: inline-block;
+                    padding: 10px;
+                    color: white;
+                    text-decoration: none;
+                    border-radius: 5px;
+                    border: 2px solid red;
+                    background-color: indigo;
+                    " 
+                    href="{% url 'App_Shop:product_detail' product.pk %}"">{{ product.name }}</a></h6>
+                    <div class="action-wrap">
+                        <div class="price-wrap h5">
+                            <span class="price-new">&#2547; {{product.price|floatformat:2}}</span>
+                            <span class="price-old"><strike> &#2547; {{product.old_price|floatformat:2}}</strike></span>
+                        </div>
+                    </div>
+                </figcaption>
+            </figure>
+        </div>
+      {% endfor %}
+    </div>
+        
+    {% endfor %}
+        
+</div>
+
+{% include 'footer.html' %}
+{% endblock  %}

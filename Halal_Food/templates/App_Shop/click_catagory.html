@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+      
+    {% block body_block %}
+    {% for row in  catagory %}
+           <h1>{{row.title}}</h1>
+    {% endfor %}
+
+    
+    {% endblock  %}
+    
+        
+    
+    
+</body>
+</html>

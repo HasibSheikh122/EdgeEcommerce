@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title_block %}Profile{% endblock %}
+
+{% block body_block %}
+<div class="container">
+    <form method="POST">
+        {{form|crispy}}
+        {% csrf_token %}
+        <br>
+        <button type="submit" class="btn btn-warning btn-sm">Save</button>
+    </form>
+
+</div>
+
+<br>
+<br>
+{% include 'footer.html' %}    
+{% endblock  %}
+    

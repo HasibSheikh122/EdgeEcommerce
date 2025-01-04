@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        {% load static %}
+        <title></title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="{% static 'CSS/home.css'%}">
+    </head>
+    <body>
+        
+        {% block body_block %}
+        <div class="human">{% include "App_Shop/slider.html" %}</div>
+      
+        
+
+        
+        <div class="container my-5">
+        
+            {% include "App_Shop/click_catagory.html" %}
+        
+            
+      
+
+        <h2 class="my-5" id="hello"
+    onMouseOver="this.style.backgroundColor='aqua'" 
+    onMouseOut="this.style.backgroundColor='chartreuse'"
+    style="
+    color:blue;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 50px;
+    font-family: 'Times New Roman', Times, serif;
+    "
+    ><i class="far fa-star"></i> Featured Products <i class="fas fa-star"></i> </h2>
+    <div class="row">
+        {% for product in object_list %}
+        <div class="col-md-6 col-sm-12 col-lg-3">
+            
+            <figure class="card card-product">
+                <div class="img-wrap">
+                    <a style="text-decoration: none;"
+                    href="{% url 'App_Shop:product_detail' pk=product.pk %}"><img src="/media/{{product.mainimage}}" alt="" style="width: 100%; height: 300px;"></a>
+                </div>
+                <figcaption class="info-wrap">
+                    <h6 class="title"><a 
+                        style="text-decoration: none;"
+                        href="{% url 'App_Shop:product_detail' pk=product.pk %}">{{ product.name }}</a></h6>
+                    <div class="action-wrap bg-info p-3 rounded-lg text-white">
+                        <div class="price-wrap h5 ">
+                            <span class="price-new">&#2547; {{product.price|floatformat:2}}</span>
+                            <span class="price-old"><strike> &#2547; {{product.old_price|floatformat:2}}</strike></span>
+                        </div>
+                        
+                    </div>
+                    {% comment %} <div class="bg-light p-2 rounded-lg d-flex justify-content-center">
+                        <a href="{% url 'App_Payment:checkout' %}" 
+                        
+                        style="text-decoration: none;">
+                        <h5> Buy Now </h5>
+                    </a>
+                     </div> {% endcomment %}
+
+                </figcaption>
+            </figure>
+        </div>
+      {% endfor %}
+      
+       
+    </div>
+  </div>
+
+<ul class="pagination justify-content-center">
+    <li class="page-item">
+        {% if page_obj.has_previous %}
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">previous</a>
+        {% endif %}
+    </li>
+    {% for i in page_obj.paginator.page_range %}
+    {% if i == page_obj.number %}
+    <li class="page-item active"><a class="page-link">{{i}}</a></li>
+    {% else %}
+    <li class="page-item"><a class="page-link" href="?page={{i}}">{{i}}</a></li>
+    {% endif %}
+    {% endfor %}
+    {% comment %} <li class="page-item active"><a class="page-link" href="#">2</a></li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li> {% endcomment %}
+    <li class="page-item">
+        {% if page_obj.has_next %}
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">next</a>
+        {% endif %}
+    </li>
+  </ul>
+</div>
+  {% include 'footer.html' %}
+{% endblock %}
+
+    </body>
+</html>
+
+

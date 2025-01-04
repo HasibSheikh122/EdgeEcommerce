@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title_block %} Login {% endblock %}
+
+{% block body_block %}
+<div class="container">
+    <h2>Login:</h2>
+<form method="POST">
+    {{form|crispy}}
+    {% csrf_token %}
+    <br>
+    <button type="submit" class="btn btn-primary btn-sm">Login</button>
+</form>
+<br>
+<p>Doesn't have an account? <a href="{%url 'App_Login:signup'%}">Create New Account</a></p>
+</div>
+{% include 'footer.html' %} 
+
+    
+{% endblock  %}
+    
